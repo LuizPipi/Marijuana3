@@ -5,7 +5,433 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sakura Ink • Tatuagens Orientais</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ===== RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #1a0e0e;
+      color: #f5e6d3;
+      line-height: 1.6;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: rgba(20, 10, 10, 0.95);
+      padding: 15px 40px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      border-bottom: 2px solid #8b0000;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ff4444;
+      text-decoration: none;
+      letter-spacing: 2px;
+    }
+
+    .logo i {
+      margin-right: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: #f5e6d3;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.3s;
+      letter-spacing: 1px;
+    }
+
+    .nav-links a:hover {
+      color: #ff4444;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), 
+                  url('https://images.unsplash.com/photo-1574182245530-9670a2f6ee6f?w=1600') center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      margin-top: 70px;
+    }
+
+    .hero-content h1 {
+      font-size: 64px;
+      font-weight: 300;
+      letter-spacing: 8px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 30px rgba(255, 68, 68, 0.3);
+    }
+
+    .hero-content p {
+      font-size: 20px;
+      opacity: 0.9;
+      margin-bottom: 40px;
+      letter-spacing: 2px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #8b0000;
+      color: #fff;
+      padding: 16px 40px;
+      text-decoration: none;
+      font-weight: bold;
+      letter-spacing: 2px;
+      border-radius: 4px;
+      transition: all 0.3s;
+      border: 2px solid #8b0000;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: #ff4444;
+      border-color: #ff4444;
+      transform: scale(1.05);
+    }
+
+    /* ===== SEÇÕES ===== */
+    section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    section h2 {
+      text-align: center;
+      font-size: 40px;
+      font-weight: 300;
+      letter-spacing: 4px;
+      margin-bottom: 50px;
+      color: #ff4444;
+      position: relative;
+    }
+
+    section h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: #8b0000;
+      margin: 15px auto 0;
+    }
+
+    /* ===== GALERIA ===== */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px 0;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      background: #2a1a1a;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 30px rgba(255, 68, 68, 0.2);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ===== SERVIÇOS ===== */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 20px 0;
+    }
+
+    .service-card {
+      background: #2a1a1a;
+      padding: 40px 30px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #3a2a2a;
+      transition: all 0.3s;
+    }
+
+    .service-card:hover {
+      border-color: #8b0000;
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(139, 0, 0, 0.2);
+    }
+
+    .service-card i {
+      font-size: 48px;
+      color: #ff4444;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    .service-card p {
+      color: #ccc;
+      font-size: 15px;
+    }
+
+    /* ===== ARTISTAS ===== */
+    .artists {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      padding: 20px 0;
+    }
+
+    .artist-card {
+      background: #2a1a1a;
+      padding: 35px 40px;
+      border-radius: 16px;
+      text-align: center;
+      min-width: 200px;
+      border: 1px solid #3a2a2a;
+      transition: all 0.3s;
+    }
+
+    .artist-card:hover {
+      border-color: #8b0000;
+      transform: translateY(-5px);
+    }
+
+    .artist-card i {
+      font-size: 52px;
+      color: #ff4444;
+      margin-bottom: 15px;
+    }
+
+    .artist-card h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .artist-card p {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    /* ===== CONTATO ===== */
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 16px 20px;
+      background: #2a1a1a;
+      border: 1px solid #3a2a2a;
+      border-radius: 8px;
+      color: #f5e6d3;
+      font-size: 15px;
+      transition: border-color 0.3s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: #8b0000;
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: #777;
+    }
+
+    .contact-form .btn {
+      width: 100%;
+      padding: 18px;
+      font-size: 16px;
+    }
+
+    /* ===== MODAL ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.95);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      max-width: 90%;
+      max-height: 90%;
+    }
+
+    .modal-content img {
+      width: 100%;
+      height: auto;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0a0505;
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid #2a1a1a;
+    }
+
+    footer p {
+      color: #777;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    footer p:first-child {
+      color: #aaa;
+      margin-bottom: 8px;
+    }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .hero {
+        margin-top: 100px;
+        min-height: 80vh;
+      }
+
+      .hero-content h1 {
+        font-size: 36px;
+        letter-spacing: 4px;
+      }
+
+      .hero-content p {
+        font-size: 16px;
+      }
+
+      section h2 {
+        font-size: 30px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+      }
+
+      .gallery-item img {
+        height: 200px;
+      }
+
+      .artists {
+        gap: 20px;
+      }
+
+      .artist-card {
+        min-width: 150px;
+        padding: 25px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 10px 15px;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+
+      .hero-content h1 {
+        font-size: 28px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .gallery-item img {
+        height: 150px;
+      }
+
+      .services {
+        grid-template-columns: 1fr;
+      }
+
+      .btn {
+        padding: 14px 30px;
+        font-size: 14px;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -37,7 +463,9 @@
   <!-- GALERIA -->
   <section id="galeria">
     <h2>Nossa Galeria</h2>
-    <div class="gallery" id="gallery"></div>
+    <div class="gallery" id="gallery">
+      <!-- As 10 imagens serão inseridas via JavaScript -->
+    </div>
   </section>
 
   <!-- SERVIÇOS -->
@@ -62,10 +490,12 @@
     </div>
   </section>
 
-  <!-- ARTISTAS (exemplo) -->
+  <!-- ARTISTAS -->
   <section id="artistas">
     <h2>Nossos Artistas</h2>
-    <div class="artists" id="artists"></div>
+    <div class="artists" id="artists">
+      <!-- Inserido via JavaScript -->
+    </div>
   </section>
 
   <!-- CONTATO -->
@@ -80,6 +510,7 @@
     </form>
   </section>
 
+  <!-- FOOTER -->
   <footer>
     <p>&copy; 2026 Sakura Ink • Estúdio de Tatuagens Orientais</p>
     <p>São Paulo, Brasil • (11) 98765-4321</p>
@@ -92,6 +523,113 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ===== IMAGENS DA GALERIA (10 imagens) =====
+    const imagens = [
+      { 
+        src: 'https://images.unsplash.com/photo-1574182245530-9670a2f6ee6f?w=600&h=600&fit=crop', 
+        alt: 'Dragão oriental tradicional' 
+      },
+      { 
+        src: 'https://images.unsplash.com/photo-1529626455594-4a0801b5b7b0?w=600&h=600&fit=crop', 
+        alt: 'Flor de cerejeira Sakura' 
+      },
+      { 
+        src: 'https://images.unsplash.com/photo-1562333940-0b1a0b4b4b4b?w=600&h=600&fit=crop', 
+        alt: 'Carpas japonesas Koi' 
+      },
+      { 
+        src: 'https://images.unsplash.com/photo-1562333940-0b1a0b4b4b4c?w=600&h=600&fit=crop', 
+        alt: 'Samurai tradicional' 
+      },
+      { 
+        src: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b6e?w=600&h=600&fit=crop', 
+        alt: 'Ondas e montanhas' 
+      },
+      { 
+        src: 'https://images.unsplash.com/photo-1558618666-fcd25c85f4b3?w=600&h=600&fit=crop', 
+        alt: 'Caligrafia oriental' 
+      },
+      { 
+        src: 'https://images.unsplash.com/photo-1580852300652-5d0fd7d8a5f2?w=600&h=600&fit=crop', 
+        alt: 'Tigre asiático' 
+      },
+      { 
+        src: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&h=600&fit=crop', 
+        alt: 'Dragão chinês' 
+      },
+      { 
+        src: 'https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=600&h=600&fit=crop', 
+        alt: 'Cerejeira e pássaros' 
+      },
+      { 
+        src: 'https://images.unsplash.com/photo-1573995669358-4db2b5d5b77c?w=600&h=600&fit=crop', 
+        alt: 'Máscara oriental' 
+      }
+    ];
+
+    // ===== ARTISTAS =====
+    const artistas = [
+      { nome: 'Takashi', especialidade: 'Especialista em Irezumi', icone: 'fa-user-ninja' },
+      { nome: 'Yuki', especialidade: 'Minimalismo e Caligrafia', icone: 'fa-user-astronaut' },
+      { nome: 'Kenji', especialidade: 'Coberturas e Reparo', icone: 'fa-user-tie' }
+    ];
+
+    // ===== RENDERIZA GALERIA =====
+    const gallery = document.getElementById('gallery');
+    if (gallery) {
+      imagens.forEach(img => {
+        const div = document.createElement('div');
+        div.className = 'gallery-item';
+        div.innerHTML = `<img src="${img.src}" alt="${img.alt}" loading="lazy">`;
+        div.addEventListener('click', () => openModal(img.src));
+        gallery.appendChild(div);
+      });
+    }
+
+    // ===== RENDERIZA ARTISTAS =====
+    const artistsContainer = document.getElementById('artists');
+    if (artistsContainer) {
+      artistas.forEach(artista => {
+        const div = document.createElement('div');
+        div.className = 'artist-card';
+        div.innerHTML = `
+          <i class="fas ${artista.icone}"></i>
+          <h3>${artista.nome}</h3>
+          <p>${artista.especialidade}</p>
+        `;
+        artistsContainer.appendChild(div);
+      });
+    }
+
+    // ===== MODAL =====
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImage');
+
+    function openModal(src) {
+      modal.classList.add('active');
+      modalImg.src = src;
+    }
+
+    modal.addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+
+    // Fechar modal com ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        modal.classList.remove('active');
+      }
+    });
+
+    // ===== FORMULÁRIO DE CONTATO =====
+    document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('✅ Mensagem enviada com sucesso!\nEm breve entraremos em contato.');
+      this.reset();
+    });
+  </script>
+
 </body>
 </html>
